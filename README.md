@@ -63,7 +63,7 @@ npm run dev          # http://localhost:3000
 ```
 
 Required env: `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXTAUTH_SECRET`.
-Optional: `TMDB_API_KEY`, `OMDB_API_KEY`, `IGDB_CLIENT_ID`, `IGDB_CLIENT_SECRET`, `OPENAI_API_KEY`, `ADMIN_EMAILS`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
+Optional: `TMDB_API_KEY`, `OMDB_API_KEY`, `IGDB_CLIENT_ID`, `IGDB_CLIENT_SECRET`, `OPENAI_API_KEY`, `ADMIN_EMAILS`.
 
 Other scripts: `npm test`, `npm run lint`, `npm run build`, `npm run db:studio`.
 
