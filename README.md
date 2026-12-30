@@ -1,79 +1,30 @@
-<img src=".github/brand/logo.svg" width="80" alt="" />
+# watchlog
 
-# Cosmic Watchlist
+Web app for tracking what you watch, play, and read, with shareable URL filters and Postgres persistence.
 
-A server-first watchlist for anime, film, TV, games and books, with Google sign-in, metadata enrichment from public catalogs, shareable filters and stats.
+Live at [watchlist.naxe.dev](https://watchlist.naxe.dev). Previously named `Cosmic-Watchlist`.
 
-[![status](https://img.shields.io/badge/status-active-a7c080?style=flat&labelColor=2d353b)](#status)
-![Next.js](https://img.shields.io/badge/Next.js-16-7fbbb3?style=flat&labelColor=2d353b&logo=nextdotjs&logoColor=d3c6aa)
-![React](https://img.shields.io/badge/React-19-7fbbb3?style=flat&labelColor=2d353b&logo=react&logoColor=d3c6aa)
-![Postgres](https://img.shields.io/badge/PostgreSQL-7fbbb3?style=flat&labelColor=2d353b&logo=postgresql&logoColor=d3c6aa)
-![Drizzle](https://img.shields.io/badge/Drizzle-ORM-7fbbb3?style=flat&labelColor=2d353b&logo=drizzle&logoColor=d3c6aa)
-[![demo](https://img.shields.io/badge/demo-live-a7c080?style=flat&labelColor=2d353b)](https://stargazers-cosmic-watchlist.vercel.app)
+## Features
 
-<p align="center">
-  <img src="docs/screenshots/demo-your-collection.png" width="49%" alt="Collection view" />
-  <img src="docs/screenshots/demo-command-center-palette.png" width="49%" alt="Command palette" />
-</p>
+* Server first CRUD via Next.js Server Actions with Zod validation.
+* Every filter and sort lives in the URL so you can share an exact view with a link.
+* Completion stats, runtime totals, and activity breakdowns.
+* Google authentication through Auth.js with PostgreSQL sessions.
+* Optional TMDB and OMDb metadata lookups for recommendations.
 
-## What it does
+## Stack
 
-- Create, edit, delete and bulk-update items through Server Actions, validated with Zod and scoped to the signed-in user.
-- Filter by type, status and search text; filters live in URL params, so any view can be shared or bookmarked.
-- Enrich items with posters, synopsis, cast, genres and runtime from TMDB, OMDb, AniList, IGDB, Open Library and Google Books, depending on type and which keys are configured.
-- Stats: completion rate, runtime by type, activity heatmap, top genres, studios and tags.
-- Recommendations seeded from completed or highly rated items (TMDB similar titles).
-- Import a Letterboxd CSV export.
-- Optional AI tagging of items with OpenAI.
-- Public read-only share page at `/share/<handle>`, opt-in and revocable, with handle regeneration.
-- A `/demo` route with seeded data that works without signing in.
-- In-app feedback and bug reports, triaged from an admin page gated by `ADMIN_EMAILS`.
+* Next.js 16, React 19, TypeScript, Tailwind CSS
+* PostgreSQL and Drizzle ORM
+* Auth.js (Google OAuth)
 
-## How it works
-
-```mermaid
-flowchart LR
-    B[Browser] --> N[Next.js App Router<br/>Server Components + Server Actions]
-    N -->|Auth.js, database sessions| G[Google OAuth]
-    N -->|Drizzle ORM| DB[(Postgres)]
-    N -->|/api/search, /api/metadata| M[TMDB, OMDb, AniList,<br/>IGDB, Open Library, Google Books]
-    N -->|optional| O[OpenAI]
-```
-
-Pages render on the server and mutations are Server Actions that call `revalidatePath` afterwards, so there is no client-side state store. Notable details:
-
-- **Auth.** Auth.js (NextAuth v5) with the Drizzle adapter and `database` session strategy; admin rights are granted at sign-in from an email allowlist.
-- **Ownership checks.** Every update and delete query filters on both item id and `userId`.
-- **Write quotas.** Before inserts, `lib/limits.ts` checks per-user total and daily counts and global total and daily counts (defaults 2,000 / 250 / 200,000 / 5,000, overridable by env), which bounds abuse and database growth on a free tier.
-- **Schema.** `db/schema.ts` defines Postgres enums for item type and status plus `users`, `accounts`, `sessions`, `verification_tokens`, `items` and `events`. SQL migrations are in `drizzle/`.
-- **Tests.** Vitest covers validation, metadata fetching, recommendations, Letterboxd parsing, analytics and admin feedback.
-
-## Getting started
-
-Requires Node.js and a Postgres database.
+## Running locally
 
 ```bash
-git clone https://github.com/NaxeCode/Cosmic-Watchlist.git
-cd Cosmic-Watchlist
 npm install
-cp .env.example .env.local
-npm run db:push
-npm run db:seed
-npm run dev          # http://localhost:3000
+npm run dev
 ```
-
-Required env: `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXTAUTH_SECRET`.
-Optional: `TMDB_API_KEY`, `OMDB_API_KEY`, `IGDB_CLIENT_ID`, `IGDB_CLIENT_SECRET`, `OPENAI_API_KEY`, `ADMIN_EMAILS`.
-
-Other scripts: `npm test`, `npm run lint`, `npm run build`, `npm run db:studio`.
-
-## Status
-
-Deployed on Vercel. The live demo at `/demo` shows the dashboard with seeded data. Hosting is serverless, which keeps cost near zero; the trade-off is cold starts on rarely hit routes and no place for long-running background work.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
-
----
-<sub>Built by [Aladdin Ali](https://github.com/NaxeCode) · [naxecode.github.io](https://naxecode.github.io)</sub>
+MIT
