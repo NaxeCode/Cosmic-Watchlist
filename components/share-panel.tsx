@@ -79,10 +79,7 @@ export function SharePanel({ initialHandle, initialEnabled }: Props) {
   return (
     <div className="rounded-2xl border border-border/70 bg-secondary/50 p-4 shadow-card">
       <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm font-semibold">Sharing</p>
-          <p className="text-xs text-muted-foreground">Share a public view of your watchlist.</p>
-        </div>
+        <p className="text-sm font-semibold">Public collection</p>
         <div className="flex items-center gap-2">
           {enabled ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-1 text-xs text-emerald-300">
@@ -97,37 +94,43 @@ export function SharePanel({ initialHandle, initialEnabled }: Props) {
           )}
         </div>
       </div>
-      <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
+      <div className="mt-3 space-y-2 text-xs leading-relaxed text-muted-foreground">
+        <p>
+          Anyone with the link can see your name and your entire collection, even when
+          you filter your dashboard.
+        </p>
+        <p>
+          <strong className="text-foreground">Public:</strong> Titles, status, ratings, genres,
+          posters and other catalog details.
+        </p>
+        <p>
+          <strong className="text-foreground">Private:</strong> Your notes and tags stay hidden.
+        </p>
+      </div>
+      <div className="mt-3 grid gap-3">
         <div className="surface-muted flex items-center gap-2 rounded-xl border border-border/70 px-3 py-2">
           <Link2 className="h-4 w-4 text-muted-foreground" />
           <input
-            value={shareUrl}
+            aria-label="Public collection link"
+            value={enabled ? shareUrl : ""}
             readOnly
             placeholder="Enable sharing to get a link"
             className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            disabled={!handle || !enabled || pending}
-            onClick={copyLink}
-          >
-            <Copy className="h-4 w-4" />
-            Copy
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            disabled={pending}
-            onClick={regenerate}
-          >
-            <RefreshCw className="h-4 w-4" />
-            New link
-          </Button>
+          {enabled && (
+            <Button type="button" variant="secondary" size="sm" disabled={!shareUrl || pending} onClick={copyLink}>
+              <Copy className="h-4 w-4" />
+              Copy
+            </Button>
+          )}
+          {handle && (
+            <Button type="button" variant="secondary" size="sm" disabled={pending} onClick={regenerate}>
+              <RefreshCw className="h-4 w-4" />
+              {enabled ? "New link" : "Enable with new link"}
+            </Button>
+          )}
           {enabled ? (
             <Button type="button" variant="destructive" size="sm" disabled={pending} onClick={disable}>
               Disable
@@ -139,9 +142,13 @@ export function SharePanel({ initialHandle, initialEnabled }: Props) {
           )}
         </div>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">
-        Anyone with the link can view your watchlist. You can regenerate to invalidate old links or disable sharing anytime.
-      </p>
+      {handle && (
+        <p className="mt-2 text-xs text-muted-foreground">
+          {enabled
+            ? "Disable sharing to hide your collection. A new link invalidates the old one."
+            : "Enabling sharing reuses your previous link unless you choose a new one."}
+        </p>
+      )}
     </div>
   );
 }
