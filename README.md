@@ -1,8 +1,8 @@
-# watchlog
+# Cosmic Watchlist
 
 Web app for tracking what you watch, play, and read, with optional public collections and Postgres persistence.
 
-Live at [watchlist.naxe.dev](https://watchlist.naxe.dev). Previously named `Cosmic-Watchlist`.
+Live at [watchlist.naxe.dev](https://watchlist.naxe.dev).
 
 ## Features
 
