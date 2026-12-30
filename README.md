@@ -1,13 +1,13 @@
 # watchlog
 
-Web app for tracking what you watch, play, and read, with shareable URL filters and Postgres persistence.
+Web app for tracking what you watch, play, and read, with optional public collections and Postgres persistence.
 
 Live at [watchlist.naxe.dev](https://watchlist.naxe.dev). Previously named `Cosmic-Watchlist`.
 
 ## Features
 
 * Server first CRUD via Next.js Server Actions with Zod validation.
-* Every filter and sort lives in the URL so you can share an exact view with a link.
+* Dashboard URLs preserve your filters. Public links show your entire collection, including ratings and genres, but hide your notes and tags.
 * Completion stats, runtime totals, and activity breakdowns.
 * Google authentication through Auth.js with PostgreSQL sessions.
 * Optional TMDB and OMDb metadata lookups for recommendations.

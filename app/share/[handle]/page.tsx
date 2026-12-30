@@ -22,6 +22,19 @@ export default async function SharePage({ params }: { params: Promise<{ handle: 
 
   const entries = await db.query.items.findMany({
     where: eq(items.userId, user.id),
+    columns: {
+      id: true,
+      title: true,
+      type: true,
+      status: true,
+      rating: true,
+      genres: true,
+      posterUrl: true,
+      releaseYear: true,
+      runtimeMinutes: true,
+      studios: true,
+      synopsis: true,
+    },
     orderBy: [desc(items.createdAt)],
   });
 
@@ -99,9 +112,9 @@ export default async function SharePage({ params }: { params: Promise<{ handle: 
                       {item.synopsis}
                     </p>
                   )}
-                  <p className="text-xs text-muted-foreground">
-                    {item.notes?.trim() ? item.notes : "No notes."}
-                  </p>
+                  {item.genres && (
+                    <p className="text-xs text-muted-foreground">{item.genres}</p>
+                  )}
                 </div>
               </div>
             </Card>
